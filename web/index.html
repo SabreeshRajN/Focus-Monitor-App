@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Monitor</title>
+    <link rel="icon" href="../web/target.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="video-container">
+            <div id="loading-indicator" class="hidden"><p>Starting Camera...</p></div>
+            <img id="video-feed" src="" alt="Camera Feed">
+        </div>
+
+        <div id="alert-popup" class="hidden popup-overlay">
+            <div class="popup-content">
+                <p>ALERT, YOU SEEM <span class="highlight">DROWSY</span> !!</p>
+                <p>PLEASE TAKE A SHORT BREAK TO <span class="highlight">FRESH UP</span>.</p>
+                <button id="close-alert-btn">CLOSE</button>
+            </div>
+        </div>
+        
+        <div id="timer-popup" class="hidden popup-overlay">
+            <div class="popup-content">
+                <p class="popup-title">TIME'S UP!</p>
+                <p>YOUR FOCUS SESSION IS COMPLETE.</p>
+                <button id="close-timer-btn">CLOSE</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn">START</button>
+            <div class="timer-container">
+                <div class="toggle-switch">
+                    <input type="radio" id="timer-mode" name="mode" value="timer" checked>
+                    <label for="timer-mode">TIMER</label>
+                    <input type="radio" id="stopwatch-mode" name="mode" value="stopwatch">
+                    <label for="stopwatch-mode">STOPWATCH</label>
+                </div>
+                <div class="display">
+                    <p id="mode-label">FOCUS TIMER</p>
+                    <div id="timer-input-container">
+                        <input type="number" id="minutes-input" value="25" min="1" max="120">
+                        <span>min</span>
+                    </div>
+                    <h2 id="time-display">25:00</h2>
+                </div>
+            </div>
+            <button id="stop-btn">STOP</button>
+        </div>
+    </div>
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
